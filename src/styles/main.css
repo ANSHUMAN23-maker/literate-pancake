@@ -2295,6 +2295,13 @@ main,
   border-top: 1px solid var(--border);
 }
 
+.terms-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .terms-contact-note {
   font-size: 0.8rem;
   color: var(--ink-muted);
@@ -2528,6 +2535,23 @@ main,
   color: var(--teal);
   font-weight: 600;
   text-decoration: underline;
+}
+
+.act-privacy {
+  padding: 0 0 80px;
+  scroll-margin-top: 84px;
+}
+
+.privacy-panel {
+  max-width: 100%;
+}
+
+.privacy-section-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.024em;
+  color: var(--ink);
 }
 
 /* =====================================================
@@ -3527,12 +3551,13 @@ main,
   }
 
   .site-nav {
-    gap: 4px;
+    gap: 2px;
   }
 
   .site-nav a {
-    font-size: 0.84rem;
-    padding: 8px 8px;
+    font-size: 0.82rem;
+    padding: 8px 6px;
+    min-width: 40px;
   }
 }
 
