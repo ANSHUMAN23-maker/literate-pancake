@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy · Proximity</title>
+    <meta
+      name="description"
+      content="Privacy Policy for the Proximity Android application."
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link rel="icon" type="image/png" href="/proximity-mark.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('proximity-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090D14' : '#F8FAFC');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="not-found-page legal-page">
+    <canvas id="antigravity-canvas" class="antigravity-bg" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Proximity home">
+          <img
+            src="/proximity-mark.png"
+            alt=""
+            width="28"
+            height="28"
+            class="brand-mark"
+          />
+          <span class="brand-wordmark">Proximity</span>
+        </a>
+
+        <div class="header-actions">
+          <a href="./" class="btn-secondary">Back to Home</a>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="legal-page-main">
+      <article class="container legal-page-shell glass-panel" aria-labelledby="privacy-policy-title">
+        <header class="legal-page-head">
+          <span class="section-eyebrow">Legal &middot; Android Application</span>
+          <h1 id="privacy-policy-title" class="legal-page-title">Privacy Policy</h1>
+          <p class="legal-page-meta">
+            Proximity &middot; Last updated: <span id="privacy-last-updated">Pending update</span>
+          </p>
+        </header>
+
+        <!-- =====================================================
+             EMPTY PRIVACY POLICY CONTENT SLOT (FOR PLAY STORE)
+             Add your <section class="terms-clause"> blocks below.
+             ===================================================== -->
+        <div class="legal-page-body" id="privacy-policy-content">
+          <div class="legal-empty-slot" role="status">
+            <p class="legal-empty-title">Privacy Policy Content Placeholder</p>
+            <p class="legal-empty-hint">
+              This section is intentionally left blank and ready for your Google Play Store
+              Privacy Policy content.
+            </p>
+          </div>
+        </div>
+        <!-- ===================================================== -->
+
+        <footer class="legal-page-foot">
+          <p>Contact: <a href="mailto:teamsproximity@gmail.com">teamsproximity@gmail.com</a></p>
+          <a href="./" class="btn-secondary">Return to Proximity Home</a>
+        </footer>
+      </article>
+    </main>
+
+    <script type="module" src="/src/scripts/not-found.ts"></script>
+  </body>
+</html>
