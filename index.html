@@ -135,9 +135,9 @@
         }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/literate-pancake/assets/main-C0ALaV0f.js"></script>
-    <link rel="modulepreload" crossorigin href="/literate-pancake/assets/micro-interactions-B4yfEnhR.js">
-    <link rel="stylesheet" crossorigin href="/literate-pancake/assets/micro-interactions-Bz9_24Ze.css">
+    <script type="module" crossorigin src="/literate-pancake/assets/main-DwlDncaJ.js"></script>
+    <link rel="modulepreload" crossorigin href="/literate-pancake/assets/micro-interactions-Bh8gPebg.js">
+    <link rel="stylesheet" crossorigin href="/literate-pancake/assets/micro-interactions-BsPzZwOH.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -867,24 +867,91 @@
           <div class="terms-panel privacy-panel">
             <div class="terms-panel-head">
               <span class="mono-eyebrow">Legal &middot; Android Application</span>
-              <h2 id="privacy-policy-heading" class="privacy-section-title">Privacy Policy</h2>
-              <p>Proximity &middot; Last updated: Pending update</p>
+              <h2 id="privacy-policy-heading" class="privacy-section-title">Privacy Policy &mdash; Proximity</h2>
+              <p>
+                <strong>Package:</strong> <code>com.proximity.app</code> &middot;
+                <strong>Effective Date:</strong> December 2026
+              </p>
             </div>
 
-            <!-- =====================================================
-                 EMPTY PRIVACY POLICY SECTION (WITHIN MAIN WEBSITE)
-                 Add your <section class="terms-clause"> blocks below.
-                 ===================================================== -->
             <div class="legal-page-body" id="site-privacy-policy-content">
-              <div class="legal-empty-slot" role="status">
-                <p class="legal-empty-title">Privacy Policy Content Placeholder</p>
-                <p class="legal-empty-hint">
-                  This section inside the main website is intentionally left blank and ready for
-                  your Google Play Store Privacy Policy.
+              <section class="terms-clause">
+                <h4>1. Local-First Privacy Commitment</h4>
+                <p>
+                  Proximity is a local-first, non-custodial offline payment initiation utility for
+                  India. Proximity operates without developer-hosted servers, user accounts, cloud
+                  analytics, or advertising SDKs. All preferences and transaction records remain
+                  strictly on your device.
                 </p>
-              </div>
+              </section>
+
+              <section class="terms-clause">
+                <h4>2. Information Processed Locally &amp; Permissions</h4>
+                <ul>
+                  <li>
+                    <strong>Camera (<code>CAMERA</code>):</strong> Used solely to scan UPI QR codes
+                    offline on your device. Camera frames are never saved or transmitted.
+                  </li>
+                  <li>
+                    <strong>Phone &amp; Call State (<code>CALL_PHONE</code>, <code>READ_PHONE_STATE</code>):</strong>
+                    Used solely to initiate <code>*99#</code> USSD sessions and NPCI
+                    <code>UPI 123Pay</code> IVR calls (<code>08045163666</code> /
+                    <code>08045163581</code>) and detect when the payment call ends.
+                  </li>
+                  <li>
+                    <strong>Bank SMS Confirmation (<code>RECEIVE_SMS</code>, optional):</strong> Used
+                    solely during an active payment window to parse incoming bank debit/failure alerts in
+                    memory and synthesize a privacy-safe receipt excerpt. Proximity never reads your SMS
+                    inbox, never stores raw SMS messages, and never transmits SMS data off-device.
+                  </li>
+                  <li>
+                    <strong>Contacts (<code>READ_CONTACTS</code>, optional):</strong> Used only when you
+                    tap <em>Choose from contacts</em> to pick a recipient's 10-digit mobile number
+                    locally.
+                  </li>
+                  <li>
+                    <strong>Notifications (<code>POST_NOTIFICATIONS</code>, optional):</strong> Used to
+                    display local payment status and outcome alerts.
+                  </li>
+                  <li>
+                    <strong>USSD Accessibility Service (optional, session-scoped):</strong> If you
+                    explicitly opt in, <code>UssdDialogReaderService</code> reads system USSD
+                    confirmation dialogs only while an active QR payment is in flight to extract
+                    outcome, amount, recipient, and reference ID, and automatically disables itself
+                    immediately afterward. It never captures password or UPI PIN input fields.
+                  </li>
+                </ul>
+              </section>
+
+              <section class="terms-clause">
+                <h4>3. Data Security &amp; Backup Exclusion</h4>
+                <p>
+                  Local transaction history is stored in an encrypted SQLCipher database (AES-256)
+                  protected by a 256-bit master key in the Android Keystore
+                  (<code>AES/GCM/NoPadding</code>). Android cloud backups and device-to-device
+                  transfers of app databases and preferences are disabled
+                  (<code>allowBackup="false"</code>).
+                </p>
+              </section>
+
+              <section class="terms-clause">
+                <h4>4. Data Retention &amp; Deletion</h4>
+                <p>
+                  You control all local data. You can delete individual transactions in
+                  <strong>History</strong>, or erase all local app data at any time via
+                  <strong>Android Settings &gt; Apps &gt; Proximity &gt; Clear Storage</strong> or by
+                  uninstalling the app.
+                </p>
+              </section>
+
+              <section class="terms-clause">
+                <h4>5. Contact &amp; Support</h4>
+                <p>
+                  For privacy questions, support, or grievance redressal, contact:
+                  <a href="mailto:teamsproximity@gmail.com">teamsproximity@gmail.com</a>
+                </p>
+              </section>
             </div>
-            <!-- ===================================================== -->
 
             <div class="terms-actions">
               <a href="./privacy-policy.html" class="btn-secondary">Open Standalone Privacy Page</a>
