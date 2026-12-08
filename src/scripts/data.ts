@@ -28,10 +28,10 @@ export const RAIL_SPECS: RailSpec[] = [
   {
     id: 1,
     label: '*99# USSD',
-    eyebrow: '02 \u00b7 SHORTCODE STREAM \u00b7 *99*1*1#',
+    eyebrow: '02 \u00b7 SHORTCODE STREAM \u00b7 *99*1*3#',
     title: 'Automated *99# USSD QR',
     description:
-      "Scans standard merchant UPI QRs offline and drives Android's carrier *99# menu via a user-enabled accessibility helper throttled at 150ms with a strict 30s auto-disable guard.",
+      "Scans standard merchant UPI QRs offline, dials *99*1*3#, and uses an optional session-scoped accessibility reader that extracts confirmation details and auto-disables itself immediately afterward (Airtel, Vi & BSNL; Jio uses 123Pay).",
     spec: 'Airtel \u00b7 Vi \u00b7 BSNL \u00b7 Up to \u20b9100,000',
     iconSvg:
       '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 5h2.5v2.5H5zM16.5 5H19v2.5h-2.5zM5 16.5h2.5V19H5zM13 13h3v3h-3zM17 17h4v4h-4z"></path><path fill-rule="evenodd" d="M2 5.5C2 3.57 3.57 2 5.5 2H8.5C10.43 2 12 3.57 12 5.5V8.5C12 10.43 10.43 12 8.5 12H5.5C3.57 12 2 10.43 2 8.5V5.5ZM5.5 3.5C4.4 3.5 3.5 4.4 3.5 5.5V8.5C3.5 9.6 4.4 10.5 5.5 10.5H8.5C9.6 10.5 10.5 9.6 10.5 8.5V5.5C10.5 4.4 9.6 3.5 8.5 3.5H5.5ZM12 5.5C12 3.57 13.57 2 15.5 2H18.5C20.43 2 22 3.57 22 5.5V8.5C22 10.43 20.43 12 18.5 12H15.5C13.57 12 12 10.43 12 8.5V5.5ZM15.5 3.5C14.4 3.5 13.5 4.4 13.5 5.5V8.5C13.5 9.6 14.4 10.5 15.5 10.5H18.5C19.6 10.5 20.5 9.6 20.5 8.5V5.5C20.5 4.4 19.6 3.5 18.5 3.5H15.5ZM2 15.5C2 13.57 3.57 12 5.5 12H8.5C10.43 12 12 13.57 12 15.5V18.5C12 20.43 10.43 22 8.5 22H5.5C3.57 22 2 20.43 2 18.5V15.5ZM5.5 13.5C4.4 13.5 3.5 14.4 3.5 15.5V18.5C3.5 19.6 4.4 20.5 5.5 20.5H8.5C9.6 20.5 10.5 19.6 10.5 18.5V15.5C10.5 14.4 9.6 13.5 8.5 13.5H5.5Z"></path></svg>'
