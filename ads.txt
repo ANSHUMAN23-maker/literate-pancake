@@ -1,0 +1,4 @@
+# Google AdSense Authorized Digital Sellers
+# Once your AdSense account is created, replace pub-0000000000000000 with your real Publisher ID
+# and uncomment the line below. Note: AdSense expects ads.txt at the root of your domain/subdomain.
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

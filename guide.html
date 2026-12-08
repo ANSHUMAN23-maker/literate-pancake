@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline UPI Guide (*99# USSD &amp; 123Pay) · Proximity</title>
+    <meta
+      name="description"
+      content="Complete guide to paying via UPI without mobile data on Android using NPCI *99# USSD sessions, UPI 123Pay voice IVR, and offline carrier recharge."
+    />
+    <link rel="canonical" href="https://anshuman23-maker.github.io/literate-pancake/guide.html" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link rel="icon" type="image/png" href="/literate-pancake/proximity-mark.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/literate-pancake/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/literate-pancake/apple-touch-icon.png" />
+    <link rel="manifest" href="/literate-pancake/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('proximity-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090D14' : '#F8FAFC');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/literate-pancake/assets/micro-interactions-Bh8gPebg.js"></script>
+    <script type="module" crossorigin src="/literate-pancake/assets/not-found-D93-g2VU.js"></script>
+    <link rel="stylesheet" crossorigin href="/literate-pancake/assets/micro-interactions-BsPzZwOH.css">
+  </head>
+  <body class="not-found-page legal-page">
+    <canvas id="antigravity-canvas" class="antigravity-bg" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Proximity home">
+          <img src="/literate-pancake/proximity-mark.png" alt="" width="28" height="28" class="brand-mark" />
+          <span class="brand-wordmark">Proximity</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Secondary navigation">
+          <a href="./">Home</a>
+          <a href="./guide.html" aria-current="page">Guide</a>
+          <a href="./about.html">About</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./privacy-policy.html">Privacy</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="legal-page-main">
+      <article class="container legal-page-shell glass-panel" aria-labelledby="guide-title">
+        <header class="legal-page-head">
+          <span class="section-eyebrow">Educational Guide &middot; NPCI Offline Rails</span>
+          <h1 id="guide-title" class="legal-page-title">
+            How Offline UPI Payments Work on Android (*99# USSD &amp; UPI 123Pay)
+          </h1>
+          <p class="legal-page-meta">
+            A practical reference on making merchant QR payments, mobile-to-mobile transfers, and
+            emergency telecom recharges when mobile data is unavailable.
+          </p>
+        </header>
+
+        <div class="legal-page-body">
+          <section class="terms-clause">
+            <h4>1. Why Offline UPI Matters in Real-World Conditions</h4>
+            <p>
+              Standard UPI apps rely on 4G/5G or Wi-Fi data packets to fetch payee metadata, open a
+              payment gateway, and talk to PSP servers. Whenever you step into a basement parking
+              lot, rural highway, crowded market, or run out of your daily data pack, normal QR
+              scanners stall on loading spinners. However, India&rsquo;s National Payments
+              Corporation (NPCI) operates two official cellular-only payment rails that work over
+              basic GSM voice and signaling channels without internet access:
+              <strong>*99# USSD</strong> and <strong>UPI 123Pay IVR</strong>.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>2. Rail One: *99# USSD (NUUP) for Merchant QR &amp; UPI ID Payments</h4>
+            <p>
+              Unstructured Supplementary Service Data (USSD) runs over the cellular signaling
+              channel rather than mobile data. When you dial <code>*99#</code> from your
+              bank-registered SIM card, your telecom operator opens an interactive session directly
+              with NPCI&rsquo;s NUUP gateway.
+            </p>
+            <ul>
+              <li>
+                <strong>What it supports:</strong> Sending money to any UPI ID (VPA), mobile
+                number, or IFSC + account number, plus checking your bank balance.
+              </li>
+              <li>
+                <strong>How Proximity helps:</strong> Instead of manually memorizing a merchant&rsquo;s
+                UPI ID from a printed QR sticker and tapping through 6–7 numeric USSD menus,
+                Proximity scans the UPI QR code locally with your camera, parses the
+                <code>pa</code> (payee address), <code>pn</code> (payee name), and optional
+                <code>am</code> (amount), and guides the <code>*99#</code> flow cleanly.
+              </li>
+              <li>
+                <strong>UPI PIN safety:</strong> Your 4-digit or 6-digit UPI PIN is always entered
+                directly inside the official Android system USSD dialog — never inside any app
+                input box.
+              </li>
+            </ul>
+          </section>
+
+          <section class="terms-clause">
+            <h4>3. Rail Two: NPCI UPI 123Pay Voice IVR Calls</h4>
+            <p>
+              UPI 123Pay lets users pay mobile contacts and merchants through an Interactive Voice
+              Response (IVR) call without needing a USSD pop-up session. It works reliably across
+              major Indian carriers including <strong>Jio, Airtel, Vi, and BSNL</strong>.
+            </p>
+            <ul>
+              <li>
+                <strong>Official IVR Numbers:</strong> NPCI operates official 123Pay hotlines
+                (such as <code>08045163666</code> and <code>08045163581</code>).
+              </li>
+              <li>
+                <strong>DTMF Tone Automation:</strong> Proximity formats the call sequence with
+                recipient 10-digit mobile number and whole-rupee amount using standard telecom pause
+                commas, then lets you authorize the payment with your UPI PIN on the official
+                voice prompt.
+              </li>
+              <li>
+                <strong>Practical Range:</strong> Designed for everyday contact and small merchant
+                transfers (typically ₹1 to ₹4,999 per 123Pay voice transaction depending on bank
+                limits).
+              </li>
+            </ul>
+          </section>
+
+          <section class="terms-clause">
+            <h4>4. Prerequisites Before Your First Offline Payment</h4>
+            <p>
+              Because Proximity is non-custodial and routes through official banking rails, two
+              one-time prerequisites must already be active on your SIM and bank account:
+            </p>
+            <ul>
+              <li>
+                <strong>Same SIM Number Linked to Bank:</strong> Your physical SIM (SIM 1 or SIM 2)
+                must match the mobile number registered with your Indian bank account.
+              </li>
+              <li>
+                <strong>UPI PIN Already Created:</strong> If you already use any UPI app (BHIM,
+                GPay, PhonePe, Paytm), your UPI PIN is already set and immediately works on
+                <code>*99#</code> and <code>123Pay</code>.
+              </li>
+              <li>
+                <strong>Active Cellular Signal:</strong> Zero mobile data is needed, but at least 1
+                bar of cellular voice/GSM signal is required to place a call or USSD request.
+              </li>
+            </ul>
+          </section>
+
+          <section class="terms-clause">
+            <h4>5. Emergency Plan Recharge When Data Expires</h4>
+            <p>
+              One of the most common dead-ends on mobile is having your prepaid data plan expire
+              while you are outside — preventing you from opening your carrier&rsquo;s app or a
+              standard UPI app to renew your pack. Proximity includes a dedicated
+              <strong>Recharge</strong> flow that opens official carrier recharge portals and
+              zero-rated/offline recharge paths so you can top up your data or validity pack even
+              after your plan has expired.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>6. Troubleshooting Common Offline UPI Issues</h4>
+            <ul>
+              <li>
+                <strong>USSD session times out:</strong> Cellular USSD dialogs typically expire
+                after 20–30 seconds of inactivity. Keep your amount and UPI PIN ready before
+                starting.
+              </li>
+              <li>
+                <strong>Dual-SIM mismatch:</strong> If your bank-registered SIM is in Slot 2 but
+                Android defaults calls to Slot 1, select the exact SIM slot inside Proximity&rsquo;s
+                setup screen before paying.
+              </li>
+              <li>
+                <strong>Carrier *99# restrictions:</strong> Some VoLTE-only configurations or
+                specific prepaid circles handle <code>*99#</code> differently. Switching to the
+                <strong>123Pay Voice Call</strong> rail in Proximity works across Jio, Airtel, Vi,
+                and BSNL when USSD is unavailable.
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <footer class="legal-page-foot">
+          <p>
+            Explore more:
+            <a href="./about.html">About Proximity</a> &middot;
+            <a href="./terms.html">Terms</a> &middot;
+            <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+            <a href="./contact.html">Contact</a>
+          </p>
+          <a href="./" class="btn-secondary">Return to Proximity Home</a>
+        </footer>
+      </article>
+    </main>
+
+  </body>
+</html>

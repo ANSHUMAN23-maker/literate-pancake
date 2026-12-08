@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service &amp; Disclaimer · Proximity</title>
+    <meta
+      name="description"
+      content="Terms of Service, non-custodial interface disclaimer, user responsibilities, and governing law for Proximity."
+    />
+    <link rel="canonical" href="https://anshuman23-maker.github.io/literate-pancake/terms.html" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link rel="icon" type="image/png" href="/literate-pancake/proximity-mark.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/literate-pancake/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/literate-pancake/apple-touch-icon.png" />
+    <link rel="manifest" href="/literate-pancake/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('proximity-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090D14' : '#F8FAFC');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/literate-pancake/assets/micro-interactions-Bh8gPebg.js"></script>
+    <script type="module" crossorigin src="/literate-pancake/assets/not-found-D93-g2VU.js"></script>
+    <link rel="stylesheet" crossorigin href="/literate-pancake/assets/micro-interactions-BsPzZwOH.css">
+  </head>
+  <body class="not-found-page legal-page">
+    <canvas id="antigravity-canvas" class="antigravity-bg" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Proximity home">
+          <img src="/literate-pancake/proximity-mark.png" alt="" width="28" height="28" class="brand-mark" />
+          <span class="brand-wordmark">Proximity</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Secondary navigation">
+          <a href="./">Home</a>
+          <a href="./guide.html">Guide</a>
+          <a href="./about.html">About</a>
+          <a href="./terms.html" aria-current="page">Terms</a>
+          <a href="./privacy-policy.html">Privacy</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="legal-page-main">
+      <article class="container legal-page-shell glass-panel" aria-labelledby="terms-title">
+        <header class="legal-page-head">
+          <span class="section-eyebrow">Legal &middot; India Jurisdiction</span>
+          <h1 id="terms-title" class="legal-page-title">Terms of Service &amp; Disclaimer</h1>
+          <p class="legal-page-meta">
+            Last updated: October 4, 2026 &middot; Applicable jurisdiction: India &middot; Proprietary Software
+          </p>
+        </header>
+
+        <div class="legal-page-body">
+          <section class="terms-clause">
+            <h4>Setup Disclaimer &amp; Non-Custodial Scope</h4>
+            <p>
+              Proximity is not a bank, wallet, NBFC, or payment processor, and it never holds, pools,
+              moves, or has access to your funds. All Proximity does is initiate official
+              <code>*99#</code> USSD menus, UPI 123Pay IVR calls, and carrier recharge views so
+              you can recharge your plan even after it has expired. Every transaction is authorized
+              and settled directly by you, your bank, NPCI, and your telecom operator. Proximity is
+              not affiliated with or endorsed by NPCI, RBI, any bank, or any carrier.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>1. Acceptance, Eligibility &amp; Aggregator Role</h4>
+            <p>
+              Downloading or using Proximity forms a binding agreement under the Indian Contract Act,
+              1872. Users must be at least 18 years old, reside in India or hold a valid Indian bank
+              account linked to an Indian mobile number, and have USSD/UPI123Pay enabled by their bank
+              and carrier. Proximity commits to compliance with RBI Payment Aggregator guidelines (2020)
+              and stores zero Sensitive Authentication Data (SAD).
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>2. Data Privacy &amp; Local Storage</h4>
+            <p>
+              Proximity never collects, stores, reads, or transmits your UPI PIN, OTP, MPIN, bank account
+              numbers, IFSC codes, or card details on any Proximity-operated server. Incoming bank SMS
+              messages are read strictly on device during payment confirmation detection and are never
+              uploaded. Use Android biometric or device PIN lock to protect your device.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>3. User Responsibilities &amp; Prohibited Uses</h4>
+            <p>
+              Users must verify recipient UPI ID, phone number, QR payee details, recharge amount, and
+              carrier before confirming, and comply with the Information Technology Act (2000), Payment
+              and Settlement Systems Act (2007), RBI circulars, NPCI rules, and PMLA (2002). Reversing
+              or decompiling the proprietary app, bypassing transaction limits, or abusive network usage
+              is strictly prohibited.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>4. Warranties, Liability Cap &amp; Dispute Resolution</h4>
+            <p>
+              Provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without express or
+              implied warranties under the Consumer Protection Act, 2019. Developers are not liable for
+              indirect, incidental, or consequential losses, carrier failures, bank restrictions, or
+              device theft, with maximum aggregate liability capped at INR 500 (paid features) or INR 0
+              (free features). Disputes are governed by Indian law (Arbitration and Conciliation Act,
+              1996); financial transaction grievances must be raised with your bank or
+              <a href="https://www.npci.org.in" target="_blank" rel="noopener noreferrer">npci.org.in</a>.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>5. Intellectual Property, Termination &amp; Contact</h4>
+            <p>
+              The app codebase, UI, graphics, and branding are proprietary (&ldquo;All rights are
+              reserved&rdquo;). Uninstalling the app ends usage at any time while liability and survival
+              clauses remain in effect. Contact:
+              <a href="mailto:teamsproximity@gmail.com">teamsproximity@gmail.com</a>.
+            </p>
+          </section>
+        </div>
+
+        <footer class="legal-page-foot">
+          <p>
+            <a href="./guide.html">Offline UPI Guide</a> &middot;
+            <a href="./about.html">About</a> &middot;
+            <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+            <a href="./contact.html">Contact</a>
+          </p>
+          <a href="./" class="btn-secondary">Return to Proximity Home</a>
+        </footer>
+      </article>
+    </main>
+
+  </body>
+</html>
