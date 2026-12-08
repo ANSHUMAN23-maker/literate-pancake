@@ -811,10 +811,11 @@
             </div>
 
             <div class="terms-callout">
-              <strong>Non-Custodial Interface (Provided &ldquo;As Is&rdquo;):</strong>
-              Proximity operates strictly as a payment aggregator interface across <code>*99#</code> USSD,
-              UPI 123Pay, and carrier plan recharge portals. All transactions are authorized and settled solely by NPCI,
-              your bank, and your telecom operator without uptime warranties or fund custody.
+              <strong>Client-Side Utility (Provided &ldquo;As Is&rdquo;):</strong>
+              Proximity operates strictly as a client-side offline payment initiation utility across
+              <code>*99#</code> USSD, UPI 123Pay, and carrier plan recharge portals. All transactions
+              are authorized and settled solely by NPCI, your bank, and your telecom operator without
+              uptime warranties or fund custody.
             </div>
 
             <div class="terms-grid">
@@ -842,8 +843,9 @@
               <div class="terms-item">
                 <h4>Liability &amp; Disputes</h4>
                 <p>
-                  Total developer liability is capped at ₹500 (paid features) or ₹0 (free features).
-                  Transaction disputes go directly to your bank or <code>npci.org.in</code>.
+                  Provided &ldquo;as is&rdquo; without warranties; developers are not liable for
+                  carrier, bank, USSD, or IVR failures. Transaction disputes go directly to your
+                  bank or <code>npci.org.in</code>.
                 </p>
               </div>
             </div>
@@ -871,82 +873,135 @@
               <h2 id="privacy-policy-heading" class="privacy-section-title">Privacy Policy &mdash; Proximity</h2>
               <p>
                 <strong>Package:</strong> <code>com.anshuman.proximity.app</code> &middot;
-                <strong>Effective Date:</strong> December 2026
+                <strong>Effective Date:</strong> December 6, 2026 &middot;
+                <strong>Jurisdiction:</strong> India
               </p>
             </div>
 
             <div class="legal-page-body" id="site-privacy-policy-content">
               <section class="terms-clause">
-                <h4>1. Local-First Privacy Commitment</h4>
+                <h4>1. Introduction &amp; Scope</h4>
                 <p>
+                  This Privacy Policy explains how Proximity (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or
+                  &ldquo;the App&rdquo;) handles information when you use our mobile application.
                   Proximity is a local-first, non-custodial offline payment initiation utility for
-                  India. Proximity operates without developer-hosted servers, user accounts, cloud
-                  analytics, or advertising SDKs. All preferences and transaction records remain
-                  strictly on your device.
+                  India. We do not operate backend servers, user accounts, advertising networks, or
+                  third-party analytics SDKs in the Android app.
                 </p>
               </section>
 
               <section class="terms-clause">
-                <h4>2. Information Processed Locally &amp; Permissions</h4>
+                <h4>2. Information Processed on Your Device</h4>
+                <p>
+                  All data processed by Proximity remains strictly on your device unless you explicitly
+                  initiate a transaction or open an external carrier portal:
+                </p>
                 <ul>
                   <li>
-                    <strong>Camera (<code>CAMERA</code>):</strong> Used solely to scan UPI QR codes
-                    offline on your device. Camera frames are never saved or transmitted.
+                    <strong>Configuration Preferences:</strong> Your selected bank name, primary SIM
+                    operator, theme mode, and setup status are stored locally in private app
+                    preferences.
                   </li>
                   <li>
-                    <strong>Phone &amp; Call State (<code>CALL_PHONE</code>, <code>READ_PHONE_STATE</code>):</strong>
-                    Used solely to initiate <code>*99#</code> USSD sessions and NPCI
-                    <code>UPI 123Pay</code> IVR calls (<code>08045163666</code> /
-                    <code>08045163581</code>) and detect when the payment call ends.
-                  </li>
-                  <li>
-                    <strong>Bank SMS Confirmation (<code>RECEIVE_SMS</code>, optional):</strong> Used
-                    solely during an active payment window to parse incoming bank debit/failure alerts in
-                    memory and synthesize a privacy-safe receipt excerpt. Proximity never reads your SMS
-                    inbox, never stores raw SMS messages, and never transmits SMS data off-device.
-                  </li>
-                  <li>
-                    <strong>Contacts (<code>READ_CONTACTS</code>, optional):</strong> Used only when you
-                    tap <em>Choose from contacts</em> to pick a recipient's 10-digit mobile number
-                    locally.
-                  </li>
-                  <li>
-                    <strong>Notifications (<code>POST_NOTIFICATIONS</code>, optional):</strong> Used to
-                    display local payment status and outcome alerts.
-                  </li>
-                  <li>
-                    <strong>USSD Accessibility Service (optional, session-scoped):</strong> If you
-                    explicitly opt in, <code>UssdDialogReaderService</code> reads system USSD
-                    confirmation dialogs only while an active QR payment is in flight to extract
-                    outcome, amount, recipient, and reference ID, and automatically disables itself
-                    immediately afterward. It never captures password or UPI PIN input fields.
+                    <strong>Local Transaction Records:</strong> Recipient name, 10-digit mobile number
+                    or UPI VPA, payment amount, bank name, bank reference ID, timestamp, status, and a
+                    synthesized privacy-safe confirmation excerpt (for example,
+                    <code>Rs 500.00 debited - HDFC Bank</code>). Raw SMS messages and UPI PINs are
+                    <strong>never</strong> stored.
                   </li>
                 </ul>
               </section>
 
               <section class="terms-clause">
-                <h4>3. Data Security &amp; Backup Exclusion</h4>
+                <h4>3. Permissions &amp; Sensitive APIs</h4>
+                <ul>
+                  <li>
+                    <strong>Camera (<code>CAMERA</code>):</strong> Used solely to scan UPI QR codes or
+                    decode QR images you pick from your gallery. Camera frames are processed locally in
+                    memory and never saved or uploaded.
+                  </li>
+                  <li>
+                    <strong>Phone &amp; Call State (<code>CALL_PHONE</code>, <code>READ_PHONE_STATE</code>):</strong>
+                    Used solely when you confirm a payment or connectivity check to dial
+                    <code>*99#</code> USSD or NPCI <code>UPI 123Pay</code> IVR
+                    (<code>08045163666</code> / <code>08045163581</code>) and detect when the call ends.
+                  </li>
+                  <li>
+                    <strong>Incoming SMS Confirmation (<code>RECEIVE_SMS</code>, optional):</strong> Used
+                    solely during an active 10-minute payment verification window to parse incoming bank
+                    debit/failure alerts in memory. Proximity never reads your SMS inbox, never stores
+                    raw SMS text, and never transmits SMS data off your device.
+                  </li>
+                  <li>
+                    <strong>Contacts (<code>READ_CONTACTS</code>, optional):</strong> Accessed only when
+                    you tap <em>Choose from contacts</em> to select a recipient&rsquo;s 10-digit mobile
+                    number locally.
+                  </li>
+                  <li>
+                    <strong>Notifications (<code>POST_NOTIFICATIONS</code>, optional):</strong> Used to
+                    display local payment progress and outcome alerts.
+                  </li>
+                  <li>
+                    <strong>USSD Accessibility Service (optional, session-scoped):</strong> Enabled only
+                    if you explicitly opt in after reviewing the in-app disclosure. While a
+                    <code>*99#</code> QR payment is active, <code>UssdDialogReaderService</code> reads
+                    system USSD confirmation dialogs solely to extract outcome, amount, recipient, and
+                    reference ID, skips all password/PIN fields, and automatically disables itself
+                    (<code>disableSelf()</code>) when the payment ends or the app moves to the
+                    background.
+                  </li>
+                </ul>
+              </section>
+
+              <section class="terms-clause">
+                <h4>4. Third-Party Services &amp; External Portals</h4>
                 <p>
-                  Local transaction history is stored in an encrypted SQLCipher database (AES-256)
-                  protected by a 256-bit master key in the Android Keystore
-                  (<code>AES/GCM/NoPadding</code>). Android cloud backups and device-to-device
-                  transfers of app databases and preferences are disabled
-                  (<code>allowBackup="false"</code>).
+                  Proximity does not sell, rent, or share your personal data with advertisers or data
+                  brokers. When you choose to initiate a payment or recharge, your device communicates
+                  directly with NPCI and your bank (for <code>*99#</code> USSD and
+                  <code>UPI 123Pay</code>), or your chosen telecom operator&rsquo;s official HTTPS
+                  Recharge portal (<code>jio.com</code>, <code>airtel.in</code>,
+                  <code>myvi.in</code>, <code>bsnl.co.in</code>) inside an in-app WebView, which may
+                  hand off <code>upi://</code> or <code>intent://</code> links to payment apps you
+                  choose.
                 </p>
               </section>
 
               <section class="terms-clause">
-                <h4>4. Data Retention &amp; Deletion</h4>
+                <h4>5. Data Security, Encryption &amp; Backups</h4>
                 <p>
-                  You control all local data. You can delete individual transactions in
-                  <strong>History</strong>, or erase all local app data at any time via
-                  <strong>Android Settings &gt; Apps &gt; Proximity &gt; Clear Storage</strong> or by
-                  uninstalling the app.
+                  Local transaction history is stored in an AES-256 encrypted SQLCipher database
+                  protected by a 256-bit key in the Android Keystore (<code>AES/GCM/NoPadding</code>).
+                  Android cloud backups and device-to-device data transfers are disabled
+                  (<code>allowBackup="false"</code>). Copied UPI VPAs are marked sensitive on Android
+                  13+ and cleared from the clipboard when the scanner closes.
                 </p>
               </section>
 
               <section class="terms-clause">
-                <h4>5. Website Advertising &amp; Cookies (Google AdSense)</h4>
+                <h4>6. Data Retention, Deletion &amp; User Rights</h4>
+                <p>
+                  Under applicable Indian law (including the
+                  <strong>Digital Personal Data Protection Act, 2023</strong>), you retain full
+                  control over your local data. You can delete individual records inside
+                  <strong>History</strong> (<strong>Delete Transaction</strong>), or erase all
+                  preferences, keys, and encrypted records via
+                  <strong>Android Settings &gt; Apps &gt; Proximity &gt; Storage &gt; Clear Storage</strong>
+                  or by uninstalling Proximity.
+                </p>
+              </section>
+
+              <section class="terms-clause">
+                <h4>7. Children&rsquo;s Privacy</h4>
+                <p>
+                  Proximity is intended strictly for individuals aged <strong>18 years and older</strong>
+                  who are eligible to operate a UPI-linked bank account in India. We do not knowingly
+                  collect or process data from minors.
+                </p>
+              </section>
+
+              <section class="terms-clause">
+                <h4>8. Website Advertising &amp; Cookies (Google AdSense)</h4>
                 <p>
                   While the <strong>Proximity Android app</strong> contains zero ads and zero
                   third-party analytics, this informational website may use <strong>Google AdSense</strong>
@@ -960,9 +1015,10 @@
               </section>
 
               <section class="terms-clause">
-                <h4>6. Contact &amp; Support</h4>
+                <h4>9. Changes to This Policy &amp; Contact</h4>
                 <p>
-                  For privacy questions, support, or grievance redressal, contact:
+                  We may update this Privacy Policy from time to time and will update the effective date
+                  above. For privacy inquiries, data rights requests, or grievance redressal, contact:
                   <a href="mailto:teamsproximity@gmail.com">teamsproximity@gmail.com</a>
                 </p>
               </section>
@@ -1558,24 +1614,24 @@
 
         <div class="terms-scroll-body" id="legal-panel-terms" role="tabpanel" aria-labelledby="legal-tab-terms" data-legal-panel="terms">
           <section class="terms-clause">
-            <h4>Setup Disclaimer &amp; Non-Custodial Scope</h4>
+            <h4>Setup Disclaimer &amp; Client-Side Utility Scope</h4>
             <p>
               Proximity is not a bank, wallet, NBFC, or payment processor, and it never holds, pools,
               moves, or has access to your funds. All Proximity does is initiate official
               <code>*99#</code> USSD menus, UPI 123Pay IVR calls, and carrier recharge
-              views so you can recharge your plan even after it has expired. Every transaction is authorized and settled directly by you, your bank,
-              NPCI, and your telecom operator. Proximity is not affiliated with or endorsed by NPCI, RBI,
-              any bank, or any carrier.
+              views so you can recharge your plan even after it has expired. Every transaction is
+              authorized and settled directly by you, your bank, NPCI, and your telecom operator.
+              Proximity is not affiliated with or endorsed by NPCI, RBI, any bank, or any carrier.
             </p>
           </section>
 
           <section class="terms-clause">
-            <h4>1. Acceptance, Eligibility &amp; Aggregator Role</h4>
+            <h4>1. Acceptance, Eligibility &amp; Utility Role</h4>
             <p>
               Downloading or using Proximity forms a binding agreement under the Indian Contract Act,
               1872. Users must be at least 18 years old, reside in India or hold a valid Indian bank
               account linked to an Indian mobile number, and have USSD/UPI123Pay enabled by their bank
-              and carrier. Proximity commits to compliance with RBI Payment Aggregator guidelines (2020)
+              and carrier. Proximity acts solely as a client-side offline payment initiation utility
               and stores zero Sensitive Authentication Data (SAD).
             </p>
           </section>
@@ -1602,15 +1658,14 @@
           </section>
 
           <section class="terms-clause">
-            <h4>4. Warranties, Liability Cap &amp; Dispute Resolution</h4>
+            <h4>4. Warranties, Liability &amp; Dispute Resolution</h4>
             <p>
               Provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without express or
               implied warranties under the Consumer Protection Act, 2019. Developers are not liable for
-              indirect, incidental, or consequential losses, carrier failures, bank restrictions, or
-              device theft, with maximum aggregate liability capped at INR 500 (paid features) or INR 0
-              (free features). Disputes are governed by Indian law (Arbitration and Conciliation Act,
-              1996); financial transaction grievances must be raised with your bank or
-              <code>https://www.npci.org.in</code>.
+              direct, indirect, incidental, or consequential losses arising from failed, delayed, or
+              interrupted USSD, IVR, or carrier recharge sessions. Disputes are governed by Indian law
+              (Arbitration and Conciliation Act, 1996); financial transaction grievances must be
+              raised with your bank or <code>https://www.npci.org.in</code>.
             </p>
           </section>
 
@@ -1646,26 +1701,27 @@
           </section>
 
           <section class="terms-clause">
-            <h4>3. Android Permissions Breakdown</h4>
+            <h4>3. Android Permissions &amp; Optional Services</h4>
             <p>
-              Phone permissions (<code>CALL_PHONE</code>, <code>READ_PHONE_STATE</code>,
-              <code>MANAGE_OWN_CALLS</code>, <code>ANSWER_PHONE_CALLS</code>) initiate and manage official
-              123Pay / <code>*99#</code> sessions. <code>RECEIVE_SMS</code> listens strictly for
-              incoming bank settlement notices during active payments; <code>READ_SMS</code> is
+              Phone permissions (<code>CALL_PHONE</code>, <code>READ_PHONE_STATE</code>) initiate and
+              monitor official 123Pay / <code>*99#</code> sessions. <code>RECEIVE_SMS</code> listens
+              strictly during an active 10-minute payment window; <code>READ_SMS</code> is
               deliberately omitted so historical messages are never read. <code>CAMERA</code> and
               <code>READ_CONTACTS</code> run offline on device for UPI QR scanning and recipient
-              selection.
+              selection. The optional, session-scoped <code>UssdDialogReaderService</code>
+              automatically disables itself (<code>disableSelf()</code>) after reading a USSD
+              confirmation dialog and never reads password or PIN fields.
             </p>
           </section>
 
           <section class="terms-clause">
-            <h4>4. Website Storage &amp; Deletion</h4>
+            <h4>4. Storage, Website Cookies &amp; Deletion</h4>
             <p>
-              This website uses zero third-party advertising cookies or analytics trackers. Only your
-              theme choice (<code>proximity-theme</code>) and optional beta request preview
-              (<code>proximity-waitlist-request</code>) are saved locally in browser storage. Uninstalling
-              the Android app or tapping Clear App Data in Settings erases local app records. For privacy
-              questions, email <code>teamsproximity@gmail.com</code>.
+              While the Android app contains zero ads or trackers, this website may display Google
+              AdSense ads using advertising cookies. Browser storage holds only your theme choice
+              (<code>proximity-theme</code>). Deleting individual records in History, clearing app
+              storage, or uninstalling Proximity erases local app records. For privacy questions,
+              email <code>teamsproximity@gmail.com</code>.
             </p>
           </section>
         </div>

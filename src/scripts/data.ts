@@ -78,7 +78,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     question: 'Is Proximity a bank or a wallet?',
     answer:
-      'No. Proximity is solely a payment aggregator. It does not hold your money or manage your bank account. Your money is always transferred from your bank through official channels.'
+      'No. Proximity is solely a client-side offline payment initiation utility. It does not hold your money or manage your bank account. Your money is always transferred from your bank through official channels.'
   },
   {
     question: 'Which banks does Proximity support?',
