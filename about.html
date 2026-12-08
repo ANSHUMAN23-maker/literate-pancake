@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Proximity · Offline UPI Team &amp; Architecture</title>
+    <meta
+      name="description"
+      content="Learn about Proximity, the local-first Android utility for offline UPI payments via *99# USSD and 123Pay, built by four engineering students in Odisha."
+    />
+    <link rel="canonical" href="https://anshuman23-maker.github.io/literate-pancake/about.html" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link rel="icon" type="image/png" href="/proximity-mark.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('proximity-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090D14' : '#F8FAFC');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="not-found-page legal-page">
+    <canvas id="antigravity-canvas" class="antigravity-bg" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Proximity home">
+          <img src="/proximity-mark.png" alt="" width="28" height="28" class="brand-mark" />
+          <span class="brand-wordmark">Proximity</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Secondary navigation">
+          <a href="./">Home</a>
+          <a href="./guide.html">Guide</a>
+          <a href="./about.html" aria-current="page">About</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./privacy-policy.html">Privacy</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="legal-page-main">
+      <article class="container legal-page-shell glass-panel" aria-labelledby="about-title">
+        <header class="legal-page-head">
+          <span class="section-eyebrow">About Us &middot; Odisha, India</span>
+          <h1 id="about-title" class="legal-page-title">About Proximity</h1>
+          <p class="legal-page-meta">
+            Built for zero-data reliability, local-first security, and transparent non-custodial
+            UPI access across India.
+          </p>
+        </header>
+
+        <div class="legal-page-body">
+          <section class="terms-clause">
+            <h4>1. Our Mission</h4>
+            <p>
+              Digital payments across India should not fail simply because a cellular tower drops
+              from 4G to edge signal or a prepaid data pack expires. Proximity was created to make
+              India&rsquo;s existing offline banking rails — <strong>NPCI UPI 123Pay</strong> and
+              <strong>*99# USSD</strong> — as effortless to use as scanning a modern QR code.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>2. Local-First &amp; Non-Custodial Design</h4>
+            <p>
+              Unlike cloud-backed wallets or intermediary payment apps, Proximity runs without any
+              developer-hosted backend server. Your bank name, SIM preference, and receipt history
+              remain strictly on your Android device inside an encrypted SQLCipher database
+              protected by an Android Keystore key (<code>AES/GCM/NoPadding</code>). Every payment
+              is authorized and settled directly between you, your telecom operator, NPCI, and your
+              bank.
+            </p>
+          </section>
+
+          <section class="terms-clause">
+            <h4>3. Meet the Team</h4>
+            <p>
+              Proximity started in college hostels in Odisha when four engineering students kept
+              getting stuck at campus canteens and local shops whenever mobile data dropped.
+            </p>
+            <ul>
+              <li><strong>Anshuman Pati</strong> — Idea &amp; Lead Architect</li>
+              <li><strong>Rakesh Biswal</strong> — Security &amp; Core Architecture</li>
+              <li><strong>Biswajeet Sahoo</strong> — UI/UX &amp; Interaction</li>
+              <li><strong>Aditya Kumar Pandit</strong> — UI/UX &amp; Flow</li>
+            </ul>
+          </section>
+
+          <section class="terms-clause">
+            <h4>4. Open Source &amp; Community</h4>
+            <p>
+              You can inspect our public Android repository on
+              <a href="https://github.com/ANSHUMAN23-maker/proximity" target="_blank" rel="noopener noreferrer">GitHub</a>,
+              follow development updates on
+              <a href="https://instagram.com/teamsproximity" target="_blank" rel="noopener noreferrer">Instagram (@teamsproximity)</a>,
+              or reach out directly via our <a href="./contact.html">Contact page</a>.
+            </p>
+          </section>
+        </div>
+
+        <footer class="legal-page-foot">
+          <p>
+            <a href="./guide.html">Offline UPI Guide</a> &middot;
+            <a href="./terms.html">Terms</a> &middot;
+            <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+            <a href="./contact.html">Contact</a>
+          </p>
+          <a href="./" class="btn-secondary">Return to Proximity Home</a>
+        </footer>
+      </article>
+    </main>
+
+    <script type="module" src="/src/scripts/not-found.ts"></script>
+  </body>
+</html>

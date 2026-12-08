@@ -70,7 +70,11 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         notFound: resolve(__dirname, '404.html'),
-        privacyPolicy: resolve(__dirname, 'privacy-policy.html')
+        privacyPolicy: resolve(__dirname, 'privacy-policy.html'),
+        guide: resolve(__dirname, 'guide.html'),
+        about: resolve(__dirname, 'about.html'),
+        contact: resolve(__dirname, 'contact.html'),
+        terms: resolve(__dirname, 'terms.html')
       },
       output: {
         manualChunks(id) {

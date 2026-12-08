@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://proximity-pay.vercel.app/sitemap.xml
+Sitemap: https://anshuman23-maker.github.io/literate-pancake/sitemap.xml
