@@ -80,76 +80,160 @@
           <span class="section-eyebrow">Legal &middot; India Jurisdiction</span>
           <h1 id="terms-title" class="legal-page-title">Terms of Service &amp; Disclaimer</h1>
           <p class="legal-page-meta">
-            Last updated: October 4, 2026 &middot; Applicable jurisdiction: India &middot; Proprietary Software
+            Applicable jurisdiction: India &middot; Proprietary Software
           </p>
         </header>
 
         <div class="legal-page-body">
           <section class="terms-clause">
-            <h4>Setup Disclaimer &amp; Non-Custodial Scope</h4>
+            <h4>1. Acceptance of Terms</h4>
             <p>
-              Proximity is not a bank, wallet, NBFC, or payment processor, and it never holds, pools,
-              moves, or has access to your funds. All Proximity does is initiate official
-              <code>*99#</code> USSD menus, UPI 123Pay IVR calls, and carrier recharge views so
-              you can recharge your plan even after it has expired. Every transaction is authorized
-              and settled directly by you, your bank, NPCI, and your telecom operator. Proximity is
-              not affiliated with or endorsed by NPCI, RBI, any bank, or any carrier.
+              By downloading, installing, or using Proximity (&ldquo;the App&rdquo;), you
+              (&ldquo;User&rdquo;) agree to be bound by these Terms of Service (&ldquo;Terms&rdquo;).
+              If you do not agree to these Terms, do not install or use the App. These Terms
+              constitute a legally binding agreement under the <strong>Indian Contract Act, 1872</strong>.
             </p>
           </section>
 
           <section class="terms-clause">
-            <h4>1. Acceptance, Eligibility &amp; Aggregator Role</h4>
+            <h4>2. Description of the App</h4>
             <p>
-              Downloading or using Proximity forms a binding agreement under the Indian Contract Act,
-              1872. Users must be at least 18 years old, reside in India or hold a valid Indian bank
-              account linked to an Indian mobile number, and have USSD/UPI123Pay enabled by their bank
-              and carrier. Proximity commits to compliance with RBI Payment Aggregator guidelines (2020)
-              and stores zero Sensitive Authentication Data (SAD).
+              Proximity is a local-first Android application that enables offline UPI-based payments
+              and mobile recharges without requiring an active internet connection. The App acts
+              solely as a <strong>client-side offline payment initiation utility</strong> by providing
+              a unified interface to initiate regulated payment channels on your device:
+            </p>
+            <ul>
+              <li>
+                <strong>QR Code Payments via USSD (<code>*99#</code>):</strong> Scans UPI QR codes
+                offline and dials <code>*99*1*3#</code> via your device&rsquo;s cellular
+                voice/USSD network. An optional, session-scoped, auto-disabling Android
+                Accessibility Service is used solely while a QR USSD payment is in flight to read
+                system USSD confirmation dialogs (for outcome, amount, recipient name, and
+                reference ID) and automatically disables itself at the OS level immediately
+                afterward&mdash;never reading or capturing UPI PINs.
+              </li>
+              <li>
+                <strong>Payment to Mobile Number via <code>UPI123Pay</code>:</strong> Initiates UPI
+                payments to a 10-digit Indian mobile number by calling NPCI&rsquo;s official
+                <code>UPI123Pay</code> IVR (<code>08045163666</code>) with automated DTMF routing.
+              </li>
+              <li>
+                <strong>Mobile Recharge via Carrier Portal:</strong> Opens your selected telecom
+                operator&rsquo;s official recharge portal (<code>www.jio.com</code>,
+                <code>www.airtel.in</code>, <code>www.myvi.in</code>, <code>www.bsnl.co.in</code>)
+                bound to your cellular interface so you can recharge your plan even after it has expired.
+              </li>
+            </ul>
+            <p>
+              The App stores all operational settings and encrypted transaction history locally on
+              your device; does <strong>not</strong> read, capture, store, process, or transmit your
+              UPI PIN, OTP, bank account number, or IFSC code; and does <strong>not</strong>
+              independently process, hold, clear, or settle any funds.
             </p>
           </section>
 
           <section class="terms-clause">
-            <h4>2. Data Privacy &amp; Local Storage</h4>
+            <h4>3. Eligibility</h4>
+            <ul>
+              <li>Be at least <strong>18 years of age</strong>.</li>
+              <li>
+                Be a resident of India possessing a valid Indian bank account linked to an Indian
+                mobile number and UPI.
+              </li>
+              <li>
+                Have an active mobile SIM connection with a telecom operator supporting
+                <code>*99#</code> USSD services and/or <code>UPI123Pay</code>.
+              </li>
+              <li>
+                Have legal capacity to enter into a binding agreement under the
+                <strong>Indian Contract Act, 1872</strong>.
+              </li>
+            </ul>
+          </section>
+
+          <section class="terms-clause">
+            <h4>4. Nature of Service &mdash; Client-Side Utility</h4>
             <p>
-              Proximity never collects, stores, reads, or transmits your UPI PIN, OTP, MPIN, bank account
-              numbers, IFSC codes, or card details on any Proximity-operated server. Incoming bank SMS
-              messages are read strictly on device during payment confirmation detection and are never
-              uploaded. Use Android biometric or device PIN lock to protect your device.
+              Proximity is an independent utility and is not affiliated with, endorsed by, or
+              partnered with NPCI, BHIM, any bank, or any telecom operator. Proximity operates
+              strictly as a client-side <strong>offline payment initiation utility</strong>. All
+              underlying payment transactions are processed, authorized, and settled directly by the
+              <strong>National Payments Corporation of India (NPCI)</strong>, your
+              <strong>bank</strong> (for transaction authorization, UPI PIN verification, and fund
+              settlement), and your <strong>telecom operator</strong> (for USSD transport, voice IVR
+              connectivity, and mobile recharge processing).
             </p>
           </section>
 
           <section class="terms-clause">
-            <h4>3. User Responsibilities &amp; Prohibited Uses</h4>
+            <h4>5. Regulatory &amp; Statutory Alignment</h4>
+            <ul>
+              <li>
+                <strong>Payment and Settlement Systems Act, 2007 (PSS Act) &amp; RBI / NPCI Guidelines:</strong>
+                All payment authorizations occur directly on NPCI and bank switches. Proximity never
+                stores Sensitive Authentication Data (SAD).
+              </li>
+              <li>
+                <strong>Telecom Regulatory Authority of India (TRAI):</strong> USSD
+                (<code>*99#</code>) and voice call charges are governed by your telecom operator
+                tariff plan. Reliance Jio does not support <code>*99#</code> USSD.
+              </li>
+              <li>
+                <strong>Prevention of Money Laundering Act, 2002 (PMLA):</strong> All KYC and AML
+                checks are performed by your bank and NPCI.
+              </li>
+              <li>
+                <strong>Information Technology Act, 2000:</strong> Local transaction records are
+                encrypted at rest using AES-256 SQLCipher backed by the Android Keystore
+                (<code>AES/GCM/NoPadding</code>).
+              </li>
+              <li>
+                <strong>Consumer Protection Act, 2019:</strong> Transaction disputes are resolved
+                directly between the User and their respective bank, telecom operator, or NPCI
+                grievance redressal mechanism.
+              </li>
+            </ul>
+          </section>
+
+          <section class="terms-clause">
+            <h4>6. Disclaimer of Warranties &amp; Limitation of Liability</h4>
             <p>
-              Users must verify recipient UPI ID, phone number, QR payee details, recharge amount, and
-              carrier before confirming, and comply with the Information Technology Act (2000), Payment
-              and Settlement Systems Act (2007), RBI circulars, NPCI rules, and PMLA (2002). Reversing
-              or decompiling the proprietary app, bypassing transaction limits, or abusive network usage
-              is strictly prohibited.
+              THE APP IS PROVIDED ON AN <strong>&ldquo;AS IS&rdquo;</strong> AND
+              <strong>&ldquo;AS AVAILABLE&rdquo;</strong> BASIS WITHOUT WARRANTIES OF ANY KIND. To the
+              maximum extent permitted under Indian law, the developers and contributors of Proximity
+              shall not be liable for any direct, indirect, incidental, or consequential financial
+              losses arising from failed, delayed, or interrupted USSD, IVR, or carrier recharge
+              sessions.
             </p>
           </section>
 
           <section class="terms-clause">
-            <h4>4. Warranties, Liability Cap &amp; Dispute Resolution</h4>
+            <h4>7. Dispute Resolution &amp; Governing Law</h4>
             <p>
-              Provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without express or
-              implied warranties under the Consumer Protection Act, 2019. Developers are not liable for
-              indirect, incidental, or consequential losses, carrier failures, bank restrictions, or
-              device theft, with maximum aggregate liability capped at INR 500 (paid features) or INR 0
-              (free features). Disputes are governed by Indian law (Arbitration and Conciliation Act,
-              1996); financial transaction grievances must be raised with your bank or
-              <a href="https://www.npci.org.in" target="_blank" rel="noopener noreferrer">npci.org.in</a>.
+              These Terms are governed by the laws of India. Any dispute relating to these Terms
+              shall be subject to arbitration under the
+              <strong>Arbitration and Conciliation Act, 1996</strong> in India.
             </p>
           </section>
 
           <section class="terms-clause">
-            <h4>5. Intellectual Property, Termination &amp; Contact</h4>
-            <p>
-              The app codebase, UI, graphics, and branding are proprietary (&ldquo;All rights are
-              reserved&rdquo;). Uninstalling the app ends usage at any time while liability and survival
-              clauses remain in effect. Contact:
-              <a href="mailto:teamsproximity@gmail.com">teamsproximity@gmail.com</a>.
-            </p>
+            <h4>8. Official Support &amp; Grievance Redressal</h4>
+            <ul>
+              <li>
+                <strong>Official Support Email:</strong>
+                <a href="mailto:teamsproximity@gmail.com">teamsproximity@gmail.com</a>
+              </li>
+              <li>
+                <strong>Privacy Policy:</strong>
+                <a href="./privacy-policy.html">https://anshuman23-maker.github.io/literate-pancake/privacy-policy.html</a>
+              </li>
+              <li>
+                <strong>NPCI / Banking Disputes:</strong> Please contact your bank directly or visit
+                NPCI&rsquo;s official dispute redressal portal at
+                <a href="https://www.npci.org.in" target="_blank" rel="noopener noreferrer">npci.org.in</a>.
+              </li>
+            </ul>
           </section>
         </div>
 
